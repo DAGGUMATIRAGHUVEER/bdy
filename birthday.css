@@ -1,0 +1,170 @@
+body {
+    background: linear-gradient(135deg, #ffd6ff 0%, #e7c6ff 50%, #c8b6ff 100%);
+    margin: 0;
+    min-height: 100vh;
+}
+
+.content-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.title {
+    background-color: red;
+    color: white;
+    padding: 15px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.image-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0;
+    gap: 20px;
+}
+
+.main-image-container {
+    flex: 0 0 auto;
+}
+
+.main-image {
+    border: 5px solid black;
+    border-radius: 10px;
+    box-shadow: 5px 5px 15px grey;
+}
+
+.balloon-left, .balloon-right {
+    flex: 0 0 150px;
+}
+
+.balloon {
+    width: 150px;
+    height: auto;
+    animation: float 3s ease-in-out infinite;
+}
+
+.balloon-left .balloon {
+    animation-delay: 0.5s;
+}
+
+.balloon-right .balloon {
+    animation-delay: 1s;
+}
+
+.audio-container {
+    margin-top: 40px;
+    padding: 10px;
+}
+
+.audio-container audio {
+    width: 300px;
+}
+
+/* Confetti container */
+#confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.confetti {
+    position: absolute;
+    top: 0;
+    animation-name: confetti-fall;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+/* Butterfly styles */
+.butterfly-container {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.butterfly {
+    position: fixed;
+    font-size: 30px;
+    animation: fly 15s infinite linear;
+}
+
+.b1 { 
+    top: 15%;
+    animation-delay: 0s;
+    color: #ff69b4;
+}
+
+.b2 {
+    top: 35%;
+    animation-delay: -3s;
+    color: #4169e1;
+}
+
+.b3 {
+    top: 55%;
+    animation-delay: -6s;
+    color: #9370db;
+}
+
+.b4 {
+    top: 75%;
+    animation-delay: -9s;
+    color: #20b2aa;
+}
+
+.b5 {
+    top: 85%;
+    animation-delay: -12s;
+    color: #ff1493;
+}
+
+@keyframes fly {
+    0% {
+        left: -10%;
+        transform: translateY(0) rotate(10deg) scale(0.8);
+    }
+    25% {
+        transform: translateY(-50px) rotate(-15deg) scale(1);
+    }
+    50% {
+        transform: translateY(0) rotate(10deg) scale(0.8);
+    }
+    75% {
+        transform: translateY(50px) rotate(-15deg) scale(1);
+    }
+    100% {
+        left: 110%;
+        transform: translateY(0) rotate(10deg) scale(0.8);
+    }
+}
+
+/* Animations */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(-40px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
